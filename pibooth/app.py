@@ -160,6 +160,7 @@ class PiboothApplication:
         self._window.arrow_location = self._config.get('WINDOW', 'arrows')
         self._window.arrow_offset = self._config.getint('WINDOW', 'arrows_x_offset')
         self._window.text_color = self._config.gettyped('WINDOW', 'text_color')
+        self._window.show_system_status(self._config.getboolean('WINDOW', 'status_bar'))
 
         # Handle window size
         size = self._config.gettyped('WINDOW', 'size')

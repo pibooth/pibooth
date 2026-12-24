@@ -102,6 +102,10 @@ add_default_option("WINDOW", "arrows", 'bottom',
 add_default_option("WINDOW", "arrows_x_offset", 0,
                    "Apply horizontal offset to arrows position")
 
+add_default_option("WINDOW", "status_bar", True,
+                   "Show the status bar: printer queue, number of printed pages and taken pictures",
+                   "Show status bar", ['True', 'False'])
+
 add_default_option("WINDOW", "preview_delay", 3,
                    "How long is the preview in seconds (0 if never shown)",
                    "Preview delay", [str(i) for i in range(0, 21)])

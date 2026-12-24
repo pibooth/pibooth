@@ -133,6 +133,14 @@ class PygameWindow(BaseWindow):
         if total_taken is not None:
             self.statusbar_sprite.set_taken_counter(total_taken)
 
+    def show_system_status(self, enable=True):
+        """Show or hide the status bar on all the scenes.
+
+        :param enable: enable / disable the status bar
+        :type enable: bool
+        """
+        self.statusbar_sprite.set_enabled(enable)
+
     def resize(self, size):
         """Resize common spritees, then scenes.
         """

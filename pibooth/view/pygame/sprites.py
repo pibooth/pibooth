@@ -604,6 +604,7 @@ class StatusBarSprite(BaseSprite):
         kwargs['layer'] = kwargs.get('layer', BasePygameScene.LAYER_STATUS)
         super().__init__(parent, **kwargs)
         self._failure = False
+        self.enabled = True  # False to never show the status bar
 
         self.printer_queue_nbr = TextSprite(self, '0', size=(8, 8), font_name='Monoid-Regular.ttf',
                                             outlines=False, layer=self.layer)
@@ -629,6 +630,24 @@ class StatusBarSprite(BaseSprite):
         gfxdraw.filled_circle(image, -1, self.rect.height - width, width, (40, 41, 35))
         gfxdraw.box(image, (0, width, width, self.rect.height - 2 * width), (40, 41, 35))
         return image
+
+    def show(self):
+        """Show sprite (only if enabled, whatever the scene asks).
+        """
+        if self.enabled:
+            super().show()
+
+    def set_enabled(self, enabled=True):
+        """Enable or disable the status bar.
+
+        :param enabled: False to hide it on all the scenes
+        :type enabled: bool
+        """
+        self.enabled = enabled
+        if enabled:
+            self.show()
+        else:
+            self.hide()
 
     def set_printer_queue(self, size):
         """Set number of print in progress.

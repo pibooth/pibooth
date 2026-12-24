@@ -249,3 +249,18 @@ def test_hardware_button_without_picture(init_lang, init_pygame, scene_builder, 
 
     scene.update_print_action(True)
     assert _press_button(scene, evts.EVT_BUTTON_PRINT) == [evts.EVT_PIBOOTH_PRINT]
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_status_bar_option(init_lang, init_pygame, scene_builder, enabled):
+    """The scenes showing the status bar again don't bypass the option.
+    """
+    scene = scene_builder('finish')
+    bar = scene.status_bar
+    bar.set_enabled(enabled)
+    for action in (lambda: None, bar.hide, lambda: scene.resize((400, 400))):
+        action()
+    assert [bool(sprite.visible) for sprite in [bar] + bar.get_sprites(include_outlines=False)] == [enabled] * 7
+
+    bar.set_enabled(True)  # Option changed from the settings menu
+    assert bar.visible and all(sprite.visible for sprite in bar.get_sprites(include_outlines=False))

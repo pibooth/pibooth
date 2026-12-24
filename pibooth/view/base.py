@@ -195,6 +195,14 @@ class BaseWindow:
         """
         pass
 
+    def show_system_status(self, enable=True):
+        """Show or hide the system status on all the scenes.
+
+        :param enable: enable / disable the system status
+        :type enable: bool
+        """
+        pass
+
     def toggle_fullscreen(self):
         """Set window to full screen or initial size.
         """
