@@ -207,3 +207,45 @@ def test_choose_scene_finger_on_layout(init_lang, init_pygame, scene_builder):
     scene.update([pygame.event.Event(pygame.FINGERDOWN, x=slide.rect.centerx / width,
                                      y=slide.rect.centery / height, touch_id=0, finger_id=0)])
     assert evts.EVT_PIBOOTH_CAPTURE in [event.type for event in pygame.event.get()]
+
+
+def _press_button(scene, event_type):
+    """Simulate a press on a hardware button and return the posted events.
+    """
+    pygame.event.clear()
+    scene.update([pygame.event.Event(event_type)])
+    for sprite in (scene.left_arrow, scene.right_arrow):
+        if sprite.toggle_timer.is_started():
+            sprite.toggle_timer.timeout = 0  # Don't wait for the release
+    scene.update([])
+    return [event.type for event in pygame.event.get()]
+
+
+@pytest.mark.parametrize("location", ['bottom', 'top', 'hidden', 'touchscreen'])
+@pytest.mark.parametrize("name", ['wait', 'choose', 'print'])
+def test_hardware_buttons(init_lang, init_pygame, scene_builder, name, location):
+    """The hardware buttons work wherever the arrows are, even if not displayed.
+    """
+    scene = scene_builder(name)
+    scene.set_arrows(location, 0)
+    scene.resize((400, 400))
+
+    for _ in range(2):
+        assert _press_button(scene, evts.EVT_BUTTON_CAPTURE) == [evts.EVT_PIBOOTH_CAPTURE]
+        assert _press_button(scene, evts.EVT_BUTTON_PRINT) == [evts.EVT_PIBOOTH_PRINT]
+
+
+@pytest.mark.parametrize("location", ['bottom', 'hidden'])
+def test_hardware_button_without_picture(init_lang, init_pygame, scene_builder, location):
+    """The print button does nothing on the wait screen if there is nothing to print.
+    """
+    scene = scene_builder('wait')
+    scene.set_arrows(location, 0)
+    scene.resize((400, 400))
+
+    scene.update_print_action(False)
+    assert _press_button(scene, evts.EVT_BUTTON_PRINT) == []
+    assert _press_button(scene, evts.EVT_BUTTON_CAPTURE) == [evts.EVT_PIBOOTH_CAPTURE]
+
+    scene.update_print_action(True)
+    assert _press_button(scene, evts.EVT_BUTTON_PRINT) == [evts.EVT_PIBOOTH_PRINT]

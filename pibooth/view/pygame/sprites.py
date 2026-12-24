@@ -453,6 +453,18 @@ class ArrowSprite(ImageSprite):
         super().__init__(*args, **kwargs)
         self.location = BaseScene.ARROW_BOTTOM
         self.offset = 0
+        self.enabled = True  # False if the action of the arrow is not available
+
+    def press_button(self):
+        """Do the action of the arrow when its hardware button is pressed. The
+        button works even if the arrow is not displayed.
+        """
+        if not self.enabled:
+            return
+        if self.visible:
+            self.set_pressed(1, 0.2)  # Timeout because not release event for HW buttons
+        elif not self.pressed and self.on_pressed is not None:
+            self.on_pressed()
 
     def set_location(self, location):
         if location != self.location:
@@ -495,10 +507,9 @@ class LeftArrowSprite(ArrowSprite):
 
     def update(self, events):
         super().update(events)
-        if self.visible:
-            for event in events:
-                if event.type == evts.EVT_BUTTON_CAPTURE:
-                    self.set_pressed(1, 0.2)  # Timeout because not release event for HW buttons
+        for event in events:
+            if event.type == evts.EVT_BUTTON_CAPTURE:
+                self.press_button()
 
 
 class RightArrowSprite(LeftArrowSprite):
@@ -518,10 +529,9 @@ class RightArrowSprite(LeftArrowSprite):
 
     def update(self, events):
         super(LeftArrowSprite, self).update(events)
-        if self.visible:
-            for event in events:
-                if event.type == evts.EVT_BUTTON_PRINT:
-                    self.set_pressed(1, 0.2)  # Timeout because not release event for HW buttons
+        for event in events:
+            if event.type == evts.EVT_BUTTON_PRINT:
+                self.press_button()
 
 
 class CapturesCounterSprite(BaseSprite):
