@@ -57,6 +57,7 @@ photos of your version.
    sources/plugins/plugins.rst
    sources/plugins/hooks.rst
    sources/plugins/examples.rst
+   sources/plugins/migration.rst
 
 .. toctree::
    :caption: Developers
