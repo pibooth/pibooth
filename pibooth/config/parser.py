@@ -28,6 +28,12 @@ REMOVED_OPTIONS = {
     ('WINDOW', 'preview_stop_on_capture'): "the preview is always stopped during the capture",
 }
 
+# Options of the 2.x versions which need a plugin in 3.x: (section, name) -> (2.x default value, plugin).
+# They are kept in the file, the plugin will find the value.
+PLUGIN_OPTIONS = {
+    ('PRINTER', 'pictures_per_page'): ('1', "the custom printer plugin given as example in the documentation"),
+}
+
 
 def get_launch_command():
     """Return the command to start pibooth, as an absolute path when it can be
@@ -108,6 +114,12 @@ class PiboothConfigParser(RawConfigParser):
                 LOGGER.warning("Option [%s][%s] is removed: %s", section, name, reason)
                 self.remove_option(section, name)
                 changed = True
+        if changed:  # Only once, when the file comes from a 2.x version
+            for (section, name), (default, plugin) in PLUGIN_OPTIONS.items():
+                if self.has_section(section) and self.has_option(section, name)\
+                        and super().get(section, name) != default:
+                    LOGGER.warning("Option [%s][%s] has no effect without %s (value '%s' kept)",
+                                   section, name, plugin, super().get(section, name))
         return changed
 
     def _get_abs_path(self, path):

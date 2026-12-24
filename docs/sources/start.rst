@@ -86,7 +86,8 @@ upgrading ``pibooth``):
           are renamed ``capture_btn_pin`` and ``capture_led_pin`` (their values are
           kept), and ``[WINDOW][preview_stop_on_capture]`` is removed. The previous
           file is saved next to it as ``pibooth.cfg.bak`` and a warning is logged
-          for each change.
+          for each change. ``[PRINTER][pictures_per_page]`` is kept but needs a plugin:
+          declare the custom printer of the :doc:`plugins/examples` in ``[GENERAL][plugins]`` to use it.
 
 The configuration directory can be chosen at startup. This feature gives the possibility
 to keep several configurations on the same Raspberry Pi and quickly switch from one

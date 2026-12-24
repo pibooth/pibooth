@@ -275,3 +275,17 @@ def test_no_migration_of_a_3x_configuration(tmpdir, pm):
     PiboothConfigParser(str(filename), pm)
     assert not tmpdir.join('pibooth.cfg.bak').check()
     assert filename.read() == "[CONTROLS]\ncapture_btn_pin = 5\n"
+
+
+@pytest.mark.parametrize('value, warned', [('2', True), ('1', False)])
+def test_migrate_option_moved_to_a_plugin(tmpdir, pm, caplog, value, warned):
+    filename = tmpdir.join('pibooth.cfg')
+    filename.write(f"[CONTROLS]\npicture_btn_pin = 21\n[PRINTER]\npictures_per_page = {value}\n")
+    with caplog.at_level('WARNING', logger='pibooth'):
+        PiboothConfigParser(str(filename), pm)
+    assert ('pictures_per_page' in caplog.text) is warned
+    assert f'pictures_per_page = {value}' in filename.read()  # The plugin will find the value
+
+    caplog.clear()
+    PiboothConfigParser(str(filename), pm)
+    assert not caplog.text  # Only one time
