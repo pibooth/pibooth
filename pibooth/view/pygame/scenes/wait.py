@@ -115,6 +115,7 @@ class WaitScene(BasePygameScene):
         super().update(events)
 
     def update_print_action(self, enabled=True):
+        self.right_arrow.enabled = bool(enabled)
         if enabled:
             self.text_print.show()
             if self.arrow_location != self.ARROW_HIDDEN:
