@@ -34,6 +34,14 @@ Add 'Get Ready' text before captures sequence
 .. literalinclude:: pibooth_getready_text.py
     :language: python
 
+Display a logo on the screens
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+:download:`pibooth_logo.py<pibooth_logo.py>`
+
+.. literalinclude:: pibooth_logo.py
+    :language: python
+
 Setup a custom camera
 ^^^^^^^^^^^^^^^^^^^^^
 

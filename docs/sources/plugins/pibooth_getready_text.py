@@ -21,10 +21,11 @@ def state_wait_exit(win):
     text_surface = font.render(text, True, win.text_color)
 
     # Clear screen
-    if isinstance(win.bg_color, (tuple, list)):
-        win.surface.fill(win.bg_color)
+    if isinstance(win.bg_color_or_path, (tuple, list)):
+        win.surface.fill(win.bg_color_or_path)
     else:
-        bg_surface = pictures.get_pygame_image(win.bg_color, win_rect.size, crop=True, color=None)
+        bg_surface = pictures.transform_pygame_image(pictures.load_pygame_image(win.bg_color_or_path),
+                                                     win_rect.size, crop=True)
         win.surface.blit(bg_surface, (0, 0))
 
     # Draw the surface at screen

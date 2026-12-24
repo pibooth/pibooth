@@ -13,6 +13,9 @@ Several plugins maintained by the community are available. They add extra featur
 You can also easily develop your own plugin, and **declare it** in the ``[GENERAL][plugins]``
 key of the configuration.
 
+.. note:: A plugin written for ``pibooth`` 2.x may have to be adapted, see
+          :ref:`the migration guide<migrate_plugin>`.
+
 What is a plugin?
 -----------------
 
